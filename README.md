@@ -47,6 +47,10 @@ If the service is off, opening the app shows these steps instead of capturing.
   to clear before capturing. Raise it if the gesture trail shows up in screenshots.
 - Android allows one accessibility screenshot per second.
 
+## License
+
+[MIT](LICENSE)
+
 ## Credits
 
 The settings gear icon is from [Lucide](https://lucide.dev) ([ISC licence](https://lucide.dev/license)).
