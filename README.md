@@ -49,7 +49,7 @@ If the service is off, opening the app shows these steps instead of capturing.
 
 ## License
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE): free for personal and other noncommercial use. Commercial use needs my permission; ask via [GitHub](https://github.com/gi4c0).
 
 ## Credits
 
