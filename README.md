@@ -12,6 +12,10 @@ One Hand Operation+ gesture) and it captures the screen straight away, then open
 The layout adapts: the cover screen and inner portrait use a bottom bar, and inner landscape
 moves the buttons to a rail on the right.
 
+## Requirements
+
+Android 11 or later. Built for the Galaxy Z Fold8.
+
 ## How capture works
 
 `CaptureActivity` is the launcher activity. It uses `Theme.NoDisplay`, so it never draws, and
