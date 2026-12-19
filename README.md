@@ -32,6 +32,19 @@ Open the folder in Android Studio and run the `app` configuration, or:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+## Releases and updates
+
+Every push to `main` builds a signed APK and publishes it as a
+[GitHub release](https://github.com/gi4c0/handy-screenshot/releases). The app looks for a newer
+release when the editor opens (at most once an hour until it finds one). If there is one, **Update** appears in the
+top corner. It asks first, then downloads the APK and opens Android's installer.
+
+An update only installs over a build signed with the same key, so builds made on your own
+computer can't be updated from a release, or the other way round.
+
+The workflow needs two repository secrets: `KEYSTORE_BASE64` (a PKCS12 keystore with the key
+alias `handy-screenshot`) and `KEYSTORE_PASSWORD`.
+
 ## One-time setup on the phone
 
 1. **App info › ⋮ › Allow restricted settings.** Android blocks accessibility for apps

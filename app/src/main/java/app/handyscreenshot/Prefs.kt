@@ -19,4 +19,8 @@ class Prefs(context: Context) {
     var startWithDraw: Boolean
         get() = sp.getBoolean("startDraw", false)
         set(v) = sp.edit().putBoolean("startDraw", v).apply()
+
+    var lastUpdateCheck: Long
+        get() = sp.getLong("updateCheck", 0)
+        set(v) = sp.edit().putLong("updateCheck", v).apply()
 }

@@ -57,6 +57,7 @@ fun EditorScreen(
     onClose: () -> Unit,
     onSave: () -> Unit,
     onShare: () -> Unit,
+    onUpdate: (() -> Unit)?,
 ) {
     var closeAction by remember { mutableStateOf(prefs.closeAction) }
 
@@ -76,7 +77,7 @@ fun EditorScreen(
 
         if (rail) {
             Row(Modifier.fillMaxSize()) {
-                Stage(state, closeAction, onClose, Modifier.weight(1f).fillMaxHeight())
+                Stage(state, closeAction, onClose, onUpdate, Modifier.weight(1f).fillMaxHeight())
                 if (state.toolsOpen) {
                     ToolsPanel(state, Layout.Column, Modifier.align(Alignment.CenterVertically).padding(end = 4.dp))
                 }
@@ -84,7 +85,7 @@ fun EditorScreen(
             }
         } else {
             Column(Modifier.fillMaxSize()) {
-                Stage(state, closeAction, onClose, Modifier.weight(1f).fillMaxWidth())
+                Stage(state, closeAction, onClose, onUpdate, Modifier.weight(1f).fillMaxWidth())
                 if (state.toolsOpen) {
                     ToolsPanel(
                         state,
@@ -137,7 +138,7 @@ private fun handlePoint(h: Handle, c: Rect, f: Fit): Offset {
 }
 
 @Composable
-private fun Stage(state: EditorState, closeAction: CloseAction, onClose: () -> Unit, modifier: Modifier) {
+private fun Stage(state: EditorState, closeAction: CloseAction, onClose: () -> Unit, onUpdate: (() -> Unit)?, modifier: Modifier) {
     val bitmapPaint = remember { Paint(Paint.FILTER_BITMAP_FLAG) }
     Box(modifier) {
         Canvas(
@@ -169,6 +170,10 @@ private fun Stage(state: EditorState, closeAction: CloseAction, onClose: () -> U
         )
         if (state.toolsOpen && state.marks.isNotEmpty()) {
             RoundIconButton(Icons.Undo, "Undo", state::undo, Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = 10.dp))
+        } else if (onUpdate != null) {
+            TextButton(onUpdate, Modifier.align(Alignment.TopEnd).padding(end = 8.dp, top = 8.dp)) {
+                Text("Update", color = Accent, fontSize = 14.sp)
+            }
         }
     }
 }

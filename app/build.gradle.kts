@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Set by .github/workflows/release.yml. The updater compares this with the release tag.
+val buildNumber = providers.gradleProperty("buildNumber").orNull?.toInt() ?: 1
+val releaseKeystore: String? = System.getenv("KEYSTORE_FILE")
+
 android {
     namespace = "app.handyscreenshot"
     compileSdk = 35
@@ -13,15 +17,24 @@ android {
         // AccessibilityService.takeScreenshot needs Android 11 (API 30).
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = buildNumber
+        versionName = "0.1.$buildNumber"
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "handy-screenshot"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so you can sideload a release build without setting up a keystore.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the release keystore, use the debug key so you can still sideload a release build.
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
     }
     compileOptions {

@@ -17,6 +17,9 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlin.concurrent.thread
 
 class EditorActivity : ComponentActivity() {
@@ -24,6 +27,7 @@ class EditorActivity : ComponentActivity() {
     private lateinit var prefs: Prefs
     private lateinit var state: EditorState
     private var done = false
+    private var update by mutableStateOf<Update?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +39,7 @@ class EditorActivity : ComponentActivity() {
         prefs = Prefs(this)
         state = EditorState(bitmap, prefs.startWithDraw)
         cleanOldFiles()
+        checkForUpdate()
         enableEdgeToEdge()
         setContent {
             EditorScreen(
@@ -43,6 +48,7 @@ class EditorActivity : ComponentActivity() {
                 onClose = ::close,
                 onSave = ::save,
                 onShare = ::share,
+                onUpdate = update?.let { { startActivity(UpdateActivity.intent(this, it)) } },
             )
         }
     }
@@ -52,6 +58,19 @@ class EditorActivity : ComponentActivity() {
         // A new screenshot arrived while the editor was still open.
         ShotHolder.bitmap?.let { state.reset(it, prefs.startWithDraw) }
         done = false
+    }
+
+    /** Failures are ignored: being offline must not get in the way of a screenshot. */
+    private fun checkForUpdate() {
+        val now = System.currentTimeMillis()
+        if (now - prefs.lastUpdateCheck in 0 until Updater.CHECK_INTERVAL_MS) return
+        val app = applicationContext
+        thread {
+            val found = runCatching { Updater.check(app) }.getOrElse { return@thread }
+            // While an update is waiting, keep checking so the button shows every time.
+            if (found == null) prefs.lastUpdateCheck = now
+            runOnUiThread { update = found }
+        }
     }
 
     private fun result(): Bitmap = renderFinal(state.bitmap, state.crop, state.marks.toList())
