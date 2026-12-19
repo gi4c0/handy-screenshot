@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crop corners around a pen stroke, on the 108dp adaptive icon grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M36,46V36h10M62,36h10v10M72,62v10H62M46,72H36V62"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M44,62C50,50 54,50 56,56S62,60 66,48"
+        android:strokeColor="#8AB4FF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+</vector>

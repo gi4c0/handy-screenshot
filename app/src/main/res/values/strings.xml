@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Handy Screenshot</string>
+    <string name="service_label">Handy Screenshot capture</string>
+    <string name="service_description">Lets Handy Screenshot take a screenshot when you open it, for example from a One Hand Operation+ gesture. It does not read or change anything on screen.</string>
+</resources>
